@@ -1,0 +1,2658 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOOI Studio — Makijaż Permanentny & Szkolenia PMU | Wrocław</title>
+<meta name="description" content="Prestiżowe studio makijażu permanentnego we Wrocławiu. Brwi, usta, kreski oraz profesjonalne szkolenia PMU. Umów wizytę online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Raleway:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* ── LIGHT LUXURY PALETTE ── */
+  --gold:        #c9a86a;
+  --gold-light:  #e8d5b5;
+  --gold-dark:   #a8843f;
+  --gold-glow:   rgba(201,168,106,0.18);
+  --champagne:   #f5efe4;
+  --nude:        #f3ebe4;
+  --nude-dark:   #e2d4c4;
+  --beige:       #ede5d8;
+  --cream:       #faf8f4;
+  --ivory:       #f8f6f2;
+  --white:       #ffffff;
+  --black:       #1c1c1c;
+  --charcoal:    #2a2420;
+  --warm-gray:   #8a7d70;
+  /* ── TYPOGRAPHY ── */
+  --font-serif:  'Cormorant Garamond', serif;
+  --font-sans:   'Raleway', sans-serif;
+  /* ── MOTION & FX ── */
+  --transition:  all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --shadow:      0 20px 60px rgba(180,155,120,0.14);
+  --shadow-sm:   0 4px 24px rgba(180,155,120,0.10);
+  --shadow-gold: 0 8px 32px rgba(201,168,106,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--white);
+  color: var(--charcoal);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--gold); color: var(--white); }
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--ivory); }
+::-webkit-scrollbar-thumb { background: var(--gold-light); border-radius: 2px; }
+
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.section-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  color: var(--charcoal);
+  line-height: 1.1;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 36px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--white);
+  box-shadow: 0 4px 20px rgba(201,168,106,0.3);
+}
+
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold-dark);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+
+.btn-gold:hover {
+  box-shadow: 0 8px 32px rgba(201,168,106,0.45);
+  transform: translateY(-1px);
+}
+.btn-gold:hover::after { transform: translateX(0); }
+.btn-gold span { position: relative; z-index: 1; }
+
+.btn-outline {
+  background: transparent;
+  color: var(--charcoal);
+  border: 1px solid var(--nude-dark);
+}
+
+.btn-outline:hover {
+  background: var(--charcoal);
+  color: var(--white);
+  border-color: var(--charcoal);
+}
+
+/* Hero: white border button */
+.btn-outline-white {
+  background: rgba(255,255,255,0.12);
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.5);
+  backdrop-filter: blur(8px);
+}
+
+.btn-outline-white:hover {
+  background: rgba(255,255,255,0.22);
+  border-color: rgba(255,255,255,0.85);
+}
+
+/* ── NAVIGATION ── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: var(--transition);
+}
+
+nav.scrolled {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 13px 0;
+  box-shadow: 0 1px 0 rgba(201,168,106,0.15), 0 4px 24px rgba(180,155,120,0.06);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--white);
+  transition: color 0.4s;
+  text-shadow: 0 1px 12px rgba(0,0,0,0.25);
+}
+
+nav.scrolled .logo { color: var(--charcoal); text-shadow: none; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.9);
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover::after { width: 100%; }
+
+nav.scrolled .nav-links a { color: var(--warm-gray); }
+nav.scrolled .nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  background: var(--gold) !important;
+  color: var(--white) !important;
+  padding: 10px 24px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 500;
+  text-transform: uppercase;
+  box-shadow: 0 3px 16px rgba(201,168,106,0.3);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 1001;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--white);
+  transition: var(--transition);
+}
+
+nav.scrolled .hamburger span { background: var(--charcoal); }
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); background: var(--charcoal); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); background: var(--charcoal); }
+
+/* ── MOBILE MENU — light overlay ── */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: var(--white);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.mobile-menu::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--ivory) 0%, var(--nude) 100%);
+  opacity: 0.7;
+}
+
+.mobile-menu.open { transform: translateX(0); }
+
+.mobile-menu a {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--charcoal);
+  transition: color 0.3s;
+  position: relative;
+  z-index: 1;
+}
+
+.mobile-menu a:hover { color: var(--gold); }
+
+.mobile-menu-social {
+  display: flex;
+  gap: 24px;
+  margin-top: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.mobile-menu-social a {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* ── HERO — keep dark photographic backdrop ── */
+#hero {
+  height: 100vh;
+  min-height: 700px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1a1512 0%, #2c2318 40%, #1a1512 100%);
+  z-index: 0;
+}
+
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1920&q=80') center/cover no-repeat;
+  opacity: 0.38;
+}
+
+/* lighter, airier overlay */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(28,24,20,0.68) 0%,
+    rgba(28,24,20,0.30) 55%,
+    rgba(201,168,106,0.06) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.hero-pre {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.3s forwards;
+}
+
+.hero-pre::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.05;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.5s forwards;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-subtitle {
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.3px;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.85;
+  margin-bottom: 44px;
+  max-width: 480px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.7s forwards;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.9s forwards;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.2s forwards;
+}
+
+.hero-scroll span {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+  animation: scrollLine 2s ease infinite;
+}
+
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── HERO GLASS CARD — frosted white ── */
+.hero-glass {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  background: rgba(255,255,255,0.10);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.22);
+  padding: 36px;
+  width: 260px;
+  opacity: 0;
+  animation: fadeUp 1s ease 1s forwards;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+
+.glass-stat {
+  text-align: center;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.glass-stat:last-child { border-bottom: none; }
+
+.glass-num {
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--white);
+  display: block;
+}
+
+.glass-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-top: 4px;
+  display: block;
+}
+
+/* ── STATS — light strip ── */
+#stats {
+  background: var(--ivory);
+  padding: 60px 0;
+  border-top: 1px solid var(--beige);
+  border-bottom: 1px solid var(--beige);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 40px 20px;
+  border-right: 1px solid var(--beige);
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.stat-item.visible { opacity: 1; transform: translateY(0); }
+.stat-item:last-child { border-right: none; }
+
+.stat-num {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.stat-text {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+}
+
+/* ── ABOUT ── */
+#about {
+  padding: 120px 0;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+}
+
+.about-image-wrap { position: relative; }
+
+.about-img-main {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  background: var(--nude);
+}
+
+.about-img-accent {
+  position: absolute;
+  width: 55%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--champagne);
+  bottom: -40px;
+  right: -40px;
+  border: 8px solid var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.about-gold-line {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 80px;
+  height: 80px;
+  border-top: 1.5px solid var(--gold);
+  border-left: 1.5px solid var(--gold);
+}
+
+.about-text { padding-left: 20px; }
+
+.about-bio {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: var(--charcoal);
+  line-height: 1.8;
+  margin: 24px 0;
+  font-style: italic;
+  border-left: 2px solid var(--gold-light);
+  padding-left: 20px;
+}
+
+.about-body {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--warm-gray);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.about-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 36px 0;
+}
+
+.about-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.feature-dot {
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  margin-top: 8px;
+}
+
+.feature-text {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--charcoal);
+  line-height: 1.6;
+}
+
+.feature-text strong { font-weight: 600; color: var(--charcoal); }
+
+/* ── SERVICES ── */
+#services {
+  padding: 120px 0;
+  background: var(--ivory);
+}
+
+.services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 70px;
+}
+
+.services-header-right {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--warm-gray);
+  max-width: 340px;
+  text-align: right;
+  line-height: 1.8;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+
+.service-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--nude);
+  cursor: pointer;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(28,24,20,0.55);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 1;
+}
+
+.service-card:hover::before { opacity: 1; }
+
+.service-img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  background: var(--beige);
+  transition: transform 0.7s ease;
+}
+
+.service-card:hover .service-img { transform: scale(1.06); }
+
+.service-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 36px 30px;
+  z-index: 2;
+  background: linear-gradient(to top, rgba(28,24,20,0.82) 0%, transparent 100%);
+  transition: var(--transition);
+}
+
+.service-name {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.service-tagline {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--gold-light);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease 0.1s, transform 0.4s ease 0.1s;
+}
+
+.service-card:hover .service-tagline {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease 0.15s, transform 0.4s ease 0.15s;
+}
+
+.service-btn::after { content: '→'; font-size: 14px; }
+
+.service-card:hover .service-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-card.wide { grid-column: span 2; }
+.service-card.wide .service-img { aspect-ratio: 8/5; }
+
+/* ── PRICING ── */
+#pricing {
+  padding: 120px 0;
+  background: var(--white);
+}
+
+.pricing-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.pricing-header .section-title { margin-bottom: 16px; }
+
+.pricing-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+.pricing-tab {
+  padding: 10px 28px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--beige);
+  background: transparent;
+  color: var(--warm-gray);
+  transition: var(--transition);
+}
+
+.pricing-tab.active,
+.pricing-tab:hover {
+  background: var(--charcoal);
+  color: var(--white);
+  border-color: var(--charcoal);
+}
+
+.pricing-panel { display: none; }
+.pricing-panel.active { display: block; }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 3px;
+}
+
+.price-card {
+  background: var(--ivory);
+  padding: 40px 36px;
+  position: relative;
+  transition: var(--transition);
+  border: 1px solid var(--beige);
+}
+
+.price-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+
+.price-card:hover::after { width: 100%; }
+
+.price-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-gold);
+  background: var(--white);
+}
+
+.price-card-name {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+
+.price-card-desc {
+  font-size: 12px;
+  color: var(--warm-gray);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  font-weight: 300;
+}
+
+.price-amount {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.price-amount span {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--warm-gray);
+  font-weight: 300;
+}
+
+.price-note {
+  font-size: 11px;
+  color: var(--warm-gray);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+.price-includes {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--beige);
+}
+
+.price-includes li {
+  list-style: none;
+  font-size: 12px;
+  color: var(--warm-gray);
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-includes li::before {
+  content: '';
+  width: 14px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.pricing-cta {
+  text-align: center;
+  margin-top: 50px;
+}
+
+/* ── TRAININGS — softer dark ── */
+#trainings {
+  padding: 120px 0;
+  background: var(--charcoal);
+  position: relative;
+  overflow: hidden;
+}
+
+#trainings::before {
+  content: 'PMU';
+  position: absolute;
+  font-family: var(--font-serif);
+  font-size: 20vw;
+  font-weight: 300;
+  color: rgba(255,255,255,0.025);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* warm gold grain overlay */
+#trainings::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,106,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.trainings-header {
+  text-align: center;
+  margin-bottom: 70px;
+  position: relative;
+  z-index: 1;
+}
+
+.trainings-header .section-title,
+.trainings-header .section-label { color: var(--gold-light) !important; }
+.trainings-header .section-title { color: var(--white) !important; }
+.trainings-header .section-title em { color: var(--gold); }
+
+.trainings-subtitle {
+  font-size: 14px;
+  color: rgba(255,255,255,0.42);
+  font-weight: 300;
+  max-width: 500px;
+  margin: 20px auto 0;
+  line-height: 1.8;
+}
+
+.trainings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.training-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,168,106,0.12);
+  padding: 48px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.training-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 0;
+  background: var(--gold);
+  transition: height 0.5s ease;
+}
+
+.training-card:hover {
+  background: rgba(255,255,255,0.06);
+  box-shadow: 0 0 40px rgba(201,168,106,0.08);
+}
+.training-card:hover::before { height: 100%; }
+
+.training-badge {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(201,168,106,0.10);
+  padding: 5px 14px;
+  margin-bottom: 28px;
+  display: inline-block;
+}
+
+.training-name {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.training-name em { font-style: italic; color: var(--gold-light); }
+
+.training-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.42);
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 28px;
+}
+
+.training-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.training-meta-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.training-meta-label {
+  color: rgba(255,255,255,0.30);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 9px;
+}
+
+.training-meta-value {
+  color: rgba(255,255,255,0.65);
+  font-weight: 400;
+}
+
+.training-price {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+
+.training-price small {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: rgba(255,255,255,0.28);
+  font-weight: 300;
+  margin-left: 6px;
+}
+
+.training-what { margin-bottom: 28px; }
+
+.training-what-title {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.training-what li {
+  list-style: none;
+  font-size: 12px;
+  color: rgba(255,255,255,0.46);
+  padding: 5px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.training-what li::before {
+  content: '✦';
+  font-size: 8px;
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.btn-training {
+  background: transparent;
+  border: 1px solid rgba(201,168,106,0.28);
+  color: var(--gold-light);
+  padding: 12px 28px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  width: 100%;
+  display: block;
+  text-align: center;
+}
+
+.btn-training:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--white);
+  box-shadow: 0 4px 20px rgba(201,168,106,0.35);
+}
+
+/* ── WHY ── */
+#why {
+  padding: 120px 0;
+  background: var(--ivory);
+}
+
+.why-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+
+.why-card {
+  background: var(--white);
+  padding: 48px 40px;
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--beige);
+}
+
+.why-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+
+.why-card:hover::after { width: 60%; }
+
+.why-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-gold);
+  border-color: var(--gold-light);
+}
+
+.why-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 28px;
+  position: relative;
+}
+
+.why-icon svg {
+  width: 100%;
+  height: 100%;
+  stroke: var(--gold);
+  fill: none;
+  stroke-width: 1;
+}
+
+.why-num {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--beige);
+  z-index: -1;
+}
+
+.why-name {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  margin-bottom: 12px;
+}
+
+.why-desc {
+  font-size: 12px;
+  color: var(--warm-gray);
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+/* ── GALLERY ── */
+#gallery {
+  padding: 120px 0;
+  background: var(--white);
+}
+
+.gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 50px;
+}
+
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto;
+  gap: 6px;
+}
+
+.masonry-item {
+  overflow: hidden;
+  background: var(--beige);
+  cursor: pointer;
+  position: relative;
+}
+
+.masonry-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.masonry-item:hover img { transform: scale(1.08); }
+
+.masonry-item::after {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  font-size: 1.5rem;
+  color: var(--white);
+  transition: transform 0.4s ease;
+  z-index: 2;
+}
+
+.masonry-item:hover::after { transform: translate(-50%, -50%) scale(1); }
+
+.masonry-item:hover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(201,168,106,0.30);
+  z-index: 1;
+}
+
+.masonry-item:nth-child(1) { grid-row: span 2; }
+.masonry-item:nth-child(4) { grid-column: span 2; }
+.masonry-item:nth-child(7) { grid-row: span 2; }
+
+.gallery-img { background: var(--beige); display: block; }
+
+.gi-1 { height: 420px; }
+.gi-2 { height: 200px; }
+.gi-3 { height: 200px; }
+.gi-4 { height: 300px; }
+.gi-5 { height: 290px; }
+.gi-6 { height: 290px; }
+.gi-7 { height: 420px; }
+.gi-8 { height: 200px; }
+.gi-9 { height: 200px; }
+
+.gallery-img-inner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: linear-gradient(135deg, var(--beige) 0%, var(--nude-dark) 100%);
+}
+
+/* ── REVIEWS ── */
+#reviews {
+  padding: 120px 0;
+  background: var(--ivory);
+}
+
+.reviews-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.review-card {
+  background: var(--white);
+  padding: 44px 40px;
+  position: relative;
+  transition: var(--transition);
+  border: 1px solid var(--beige);
+  border-bottom: 2px solid transparent;
+}
+
+.review-card:hover {
+  border-bottom-color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-gold);
+}
+
+.review-quote {
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  color: var(--gold-light);
+  line-height: 0.5;
+  margin-bottom: 20px;
+}
+
+.review-text {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--charcoal);
+  line-height: 1.85;
+  margin-bottom: 28px;
+  font-style: italic;
+}
+
+.review-stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 20px;
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.review-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--champagne);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--gold-dark);
+  flex-shrink: 0;
+  border: 1px solid var(--beige);
+}
+
+.review-name {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--charcoal);
+  margin-bottom: 2px;
+}
+
+.review-date {
+  font-size: 11px;
+  color: var(--warm-gray);
+  font-weight: 300;
+}
+
+.review-google {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  font-size: 11px;
+  color: var(--warm-gray);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── FAQ ── */
+#faq {
+  padding: 120px 0;
+  background: var(--white);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: start;
+}
+
+.faq-header { padding-top: 10px; }
+.faq-header .section-title { margin-bottom: 24px; }
+
+.faq-header p {
+  font-size: 13px;
+  color: var(--warm-gray);
+  line-height: 1.9;
+  font-weight: 300;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.faq-item { border-bottom: 1px solid var(--beige); }
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--charcoal);
+  transition: color 0.3s;
+  gap: 16px;
+}
+
+.faq-question:hover { color: var(--gold); }
+
+.faq-icon {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  transition: transform 0.3s ease;
+}
+
+.faq-icon::before { width: 12px; height: 1px; top: 50%; left: 4px; transform: translateY(-50%); }
+.faq-icon::after  { width: 1px; height: 12px; left: 50%; top: 4px; transform: translateX(-50%); }
+
+.faq-item.open .faq-icon::after { transform: translateX(-50%) rotate(90deg); }
+.faq-item.open .faq-question { color: var(--gold); }
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.faq-answer-inner {
+  padding-bottom: 22px;
+  font-size: 13px;
+  color: var(--warm-gray);
+  line-height: 1.9;
+  font-weight: 300;
+}
+
+/* ── CTA FINAL — warm light version ── */
+#cta-final {
+  padding: 160px 0;
+  background: var(--nude);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#cta-final::before {
+  content: '';
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,106,0.12) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#cta-final::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 50%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(ellipse 40% 60% at 80% 50%, rgba(201,168,106,0.08) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.cta-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+  color: var(--charcoal);
+  line-height: 1.05;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-title em { font-style: italic; color: var(--gold); }
+
+.cta-sub {
+  font-size: 14px;
+  color: var(--warm-gray);
+  font-weight: 300;
+  margin-bottom: 50px;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+/* btn-outline-dark for cta */
+.btn-outline-dark {
+  background: transparent;
+  color: var(--charcoal);
+  border: 1px solid var(--nude-dark);
+}
+
+.btn-outline-dark:hover {
+  background: var(--charcoal);
+  color: var(--white);
+  border-color: var(--charcoal);
+}
+
+/* ── FOOTER — warm dark ── */
+footer {
+  background: #17140f;
+  padding: 70px 0 30px;
+  color: rgba(255,255,255,0.38);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.footer-logo {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 5px;
+  color: var(--white);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.footer-about {
+  font-size: 12px;
+  line-height: 1.9;
+  font-weight: 300;
+  max-width: 260px;
+}
+
+.footer-title {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: rgba(255,255,255,0.38);
+  transition: color 0.3s;
+  font-weight: 300;
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+.footer-contact-item {
+  font-size: 12px;
+  margin-bottom: 10px;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.footer-contact-item a { color: rgba(255,255,255,0.38); transition: color 0.3s; }
+.footer-contact-item a:hover { color: var(--gold); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-social a {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.28);
+  transition: color 0.3s;
+}
+
+.footer-social a:hover { color: var(--gold); }
+
+/* ── MOBILE STICKY — light ── */
+.mobile-sticky {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 998;
+  gap: 10px;
+}
+
+.sticky-btn {
+  padding: 12px 20px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+
+.sticky-phone {
+  background: var(--gold);
+  color: var(--white);
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sticky-booksy {
+  background: rgba(28,24,20,0.88);
+  color: var(--white);
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sticky-ig {
+  background: rgba(255,255,255,0.92);
+  color: var(--charcoal);
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--beige);
+}
+
+/* ── ANIMATIONS ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in-delay-1 { transition-delay: 0.1s; }
+.fade-in-delay-2 { transition-delay: 0.2s; }
+.fade-in-delay-3 { transition-delay: 0.3s; }
+.fade-in-delay-4 { transition-delay: 0.4s; }
+.fade-in-delay-5 { transition-delay: 0.5s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .container { padding: 0 24px; }
+  .about-grid { gap: 60px; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .service-card.wide { grid-column: span 1; }
+  .service-card.wide .service-img { aspect-ratio: 4/5; }
+  .trainings-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .hero-glass { display: none; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .mobile-sticky { display: flex; }
+
+  #hero { height: 100svh; }
+
+  .hero-title { font-size: 2.2rem; }
+  .hero-pre { font-size: 10px; }
+  .hero-buttons { flex-direction: column; gap: 12px; }
+  .hero-buttons .btn { width: 100%; justify-content: center; }
+
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-item:nth-child(2) { border-right: none; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 50px; }
+  .about-text { padding-left: 0; }
+  .about-img-accent { display: none; }
+
+  .services-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+  .services-header-right { text-align: left; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card.wide { grid-column: span 1; }
+
+  .pricing-grid { grid-template-columns: 1fr; }
+
+  .trainings-grid { grid-template-columns: 1fr; }
+
+  .why-grid { grid-template-columns: 1fr 1fr; }
+
+  .masonry-grid { grid-template-columns: repeat(2, 1fr); }
+  .masonry-item:nth-child(1) { grid-row: span 1; }
+  .masonry-item:nth-child(4) { grid-column: span 1; }
+  .masonry-item:nth-child(7) { grid-row: span 1; }
+  .gi-1, .gi-2, .gi-3, .gi-4, .gi-5, .gi-6, .gi-7, .gi-8, .gi-9 { height: 200px; }
+
+  .reviews-grid { grid-template-columns: 1fr; }
+
+  .faq-grid { grid-template-columns: 1fr; gap: 50px; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+
+  #cta-final { padding: 100px 0 140px; }
+
+  .gallery-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+
+  .section-label { font-size: 10px; }
+
+  #about, #services, #pricing, #trainings, #why, #gallery, #reviews, #faq { padding: 80px 0; }
+  #stats { padding: 40px 0; }
+}
+
+@media (max-width: 480px) {
+  .why-grid { grid-template-columns: 1fr; }
+  .masonry-grid { grid-template-columns: 1fr; }
+  .gi-1, .gi-2, .gi-3, .gi-4, .gi-5, .gi-6, .gi-7, .gi-8, .gi-9 { height: 280px; }
+  .pricing-tabs { justify-content: flex-start; overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="logo">Mooi Studio</a>
+      <ul class="nav-links">
+        <li><a href="#about">O mnie</a></li>
+        <li><a href="#services">Usługi</a></li>
+        <li><a href="#pricing">Cennik</a></li>
+        <li><a href="#trainings">Szkolenia</a></li>
+        <li><a href="#gallery">Galeria</a></li>
+        <li><a href="#reviews">Opinie</a></li>
+        <li><a href="https://booksy.com" class="nav-cta">Umów wizytę</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="menu-link">O mnie</a>
+  <a href="#services" class="menu-link">Usługi</a>
+  <a href="#pricing" class="menu-link">Cennik</a>
+  <a href="#trainings" class="menu-link">Szkolenia</a>
+  <a href="#gallery" class="menu-link">Galeria</a>
+  <a href="#reviews" class="menu-link">Opinie</a>
+  <a href="https://booksy.com" class="menu-link" style="color: var(--gold);">Umów wizytę →</a>
+  <div class="mobile-menu-social">
+    <a href="https://instagram.com">Instagram</a>
+    <a href="tel:+48508093780">+48 508 093 780</a>
+  </div>
+</div>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      <p class="hero-pre">Wrocław · Studio Premium</p>
+      <h1 class="hero-title">Makijaż permanentny<br>i szkolenia PMU<br><em>tworzone z pasji<br>do perfekcji</em></h1>
+      <p class="hero-subtitle">Prestiżowe studio, gdzie każdy detal ma znaczenie. Twoje piękno w rękach eksperta z wieloletnim doświadczeniem.</p>
+      <div class="hero-buttons">
+        <a href="https://booksy.com" class="btn btn-gold"><span>Umów wizytę</span></a>
+        <a href="#trainings" class="btn btn-outline-white">Poznaj szkolenia</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-glass">
+    <div class="glass-stat">
+      <span class="glass-num">1000+</span>
+      <span class="glass-label">zadowolonych klientek</span>
+    </div>
+    <div class="glass-stat">
+      <span class="glass-num">8+</span>
+      <span class="glass-label">lat doświadczenia</span>
+    </div>
+    <div class="glass-stat">
+      <span class="glass-num">30+</span>
+      <span class="glass-label">ukończonych szkoleń</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-num">1000+</span>
+        <span class="stat-text">zadowolonych klientek</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">8+</span>
+        <span class="stat-text">lat doświadczenia</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">30+</span>
+        <span class="stat-text">ukończonych szkoleń</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">500+</span>
+        <span class="stat-text">wykonanych pigmentacji</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrap fade-in">
+        <div class="about-gold-line"></div>
+        <div class="about-img-main" style="background: linear-gradient(135deg, #ede5d8 0%, #f3ebe4 100%); display:flex; align-items:center; justify-content:center;">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="28" r="16" stroke="#c9a86a" stroke-width="1"/>
+            <path d="M10 72 C10 54 25 44 40 44 C55 44 70 54 70 72" stroke="#c9a86a" stroke-width="1" fill="none"/>
+            <circle cx="40" cy="28" r="8" fill="#c9a86a" opacity="0.15"/>
+          </svg>
+        </div>
+        <div class="about-img-accent" style="background: linear-gradient(135deg, var(--champagne) 0%, var(--beige) 100%); display:flex; align-items:center; justify-content:center;">
+          <span style="font-family:var(--font-serif); font-size:3rem; font-weight:300; color:var(--gold); opacity:0.4;">✦</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="section-label fade-in">O mnie</span>
+        <h2 class="section-title fade-in fade-in-delay-1">Pasja do piękna,<br><em>wierna przez lata</em></h2>
+        <p class="about-bio fade-in fade-in-delay-2">"Studio powstało z miłości do piękna i potrzeby tworzenia czegoś trwałego — nie tylko na skórze, ale i w sercach moich klientek."</p>
+        <p class="about-body fade-in fade-in-delay-2">Uczyłam się od światowych liderów makijażu permanentnego, zgłębiając najnowocześniejsze metody pigmentacji. Każda technika, którą stosuję, to owoc lat praktyki, setki godzin szkoleń i nieustającego dążenia do doskonałości.</p>
+        <p class="about-body fade-in fade-in-delay-3">Jako certyfikowana instruktorka PMU dzielę się swoją wiedzą na dedykowanych szkoleniach, przygotowując kolejne pokolenie artystek makijażu permanentnego do pracy z najwyższymi standardami.</p>
+        <div class="about-features fade-in fade-in-delay-3">
+          <div class="about-feature">
+            <div class="feature-dot"></div>
+            <span class="feature-text"><strong>Szkolenia u mistrzów</strong> — techniki zdobyte od światowych ekspertów PMU</span>
+          </div>
+          <div class="about-feature">
+            <div class="feature-dot"></div>
+            <span class="feature-text"><strong>Indywidualne podejście</strong> — każda twarz jest inna, każda realizacja niepowtarzalna</span>
+          </div>
+          <div class="about-feature">
+            <div class="feature-dot"></div>
+            <span class="feature-text"><strong>Certyfikowana instruktorka</strong> — szkolę i inspiruję kolejne artystki PMU</span>
+          </div>
+          <div class="about-feature">
+            <div class="feature-dot"></div>
+            <span class="feature-text"><strong>Ciągły rozwój</strong> — śledzę globalne trendy i wdrażam nowe techniki</span>
+          </div>
+        </div>
+        <a href="https://booksy.com" class="btn btn-gold fade-in fade-in-delay-4"><span>Umów konsultację</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <span class="section-label fade-in">Oferta</span>
+        <h2 class="section-title fade-in fade-in-delay-1">Usługi, które<br><em>zmieniają codzienność</em></h2>
+      </div>
+      <p class="services-header-right fade-in">Makijaż permanentny to inwestycja w siebie — oszczędność czasu i pewność pięknego wyglądu każdego dnia.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-img gallery-img gi-2" style="height: 360px; background: linear-gradient(135deg, #e2d4c4 0%, #c9a86a 100%); display:flex; align-items:center; justify-content:center;">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><path d="M10 28 Q20 10 30 20 Q40 10 50 28 Q40 46 30 40 Q20 46 10 28Z" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <div class="service-info">
+          <h3 class="service-name">Brwi permanentne</h3>
+          <p class="service-tagline">Shadow Brows · Ombre · Microblading</p>
+          <a href="#pricing" class="service-btn">Zobacz cennik</a>
+        </div>
+      </div>
+      <div class="service-card fade-in fade-in-delay-1">
+        <div class="service-img gallery-img gi-2" style="height: 360px; background: linear-gradient(135deg, #c9a86a 0%, #a8843f 100%); display:flex; align-items:center; justify-content:center;">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><ellipse cx="30" cy="32" rx="20" ry="10" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" fill="none"/><path d="M10 32 Q20 20 30 22 Q40 20 50 32" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <div class="service-info">
+          <h3 class="service-name">Usta permanentne</h3>
+          <p class="service-tagline">Aquarelle · Natural Lips · Kontur</p>
+          <a href="#pricing" class="service-btn">Zobacz cennik</a>
+        </div>
+      </div>
+      <div class="service-card wide fade-in fade-in-delay-2">
+        <div class="service-img gallery-img" style="height: 360px; background: linear-gradient(135deg, #2a2420 0%, #1c1c1c 100%); display:flex; align-items:center; justify-content:center; gap: 40px;">
+          <svg width="50" height="50" viewBox="0 0 50 50" fill="none"><path d="M5 25 Q15 10 25 20 Q35 10 45 25" stroke="rgba(201,168,106,0.7)" stroke-width="1.5" fill="none"/><path d="M5 25 Q15 40 25 30 Q35 40 45 25" stroke="rgba(201,168,106,0.7)" stroke-width="1.5" fill="none"/></svg>
+          <div style="text-align:center;">
+            <p style="font-family:var(--font-serif); font-size:1.2rem; font-weight:300; color:rgba(255,255,255,0.4); letter-spacing:3px;">KRESKI &amp; OCZY</p>
+          </div>
+        </div>
+        <div class="service-info">
+          <h3 class="service-name">Kreski permanentne</h3>
+          <p class="service-tagline">Upper liner · Lower liner · Shading</p>
+          <a href="#pricing" class="service-btn">Zobacz cennik</a>
+        </div>
+      </div>
+      <div class="service-card fade-in fade-in-delay-1">
+        <div class="service-img gallery-img gi-2" style="height: 360px; background: linear-gradient(135deg, #ede5d8 0%, #e2d4c4 100%); display:flex; align-items:center; justify-content:center;">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="20" stroke="rgba(201,168,106,0.5)" stroke-width="1.5" fill="none"/><path d="M20 30 L28 38 L42 22" stroke="rgba(201,168,106,0.7)" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <div class="service-info">
+          <h3 class="service-name">Korekty i odświeżenia</h3>
+          <p class="service-tagline">Retouch · Corrective PMU</p>
+          <a href="#pricing" class="service-btn">Zobacz cennik</a>
+        </div>
+      </div>
+      <div class="service-card fade-in fade-in-delay-2">
+        <div class="service-img gallery-img gi-2" style="height: 360px; background: linear-gradient(135deg, #1c1c1c 0%, #8a7d70 100%); display:flex; align-items:center; justify-content:center;">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><path d="M15 45 L30 15 L45 45" stroke="rgba(201,168,106,0.6)" stroke-width="1.5" fill="none" stroke-linecap="round"/><line x1="20" y1="36" x2="40" y2="36" stroke="rgba(201,168,106,0.6)" stroke-width="1.5"/></svg>
+        </div>
+        <div class="service-info">
+          <h3 class="service-name">Usuwanie PMU</h3>
+          <p class="service-tagline">Saline removal · Laser support</p>
+          <a href="#pricing" class="service-btn">Zobacz cennik</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-header">
+      <span class="section-label fade-in">Cennik</span>
+      <h2 class="section-title fade-in fade-in-delay-1">Inwestycja <em>w Twoje piękno</em></h2>
+      <p style="font-size:13px; color:var(--warm-gray); margin-top:16px; font-weight:300; font-family:var(--font-sans);" class="fade-in fade-in-delay-2">Ceny zawierają konsultację, wykonanie zabiegu oraz pigment premium</p>
+    </div>
+    <div class="pricing-tabs fade-in">
+      <button class="pricing-tab active" data-tab="brwi">Brwi</button>
+      <button class="pricing-tab" data-tab="usta">Usta</button>
+      <button class="pricing-tab" data-tab="oczy">Oczy</button>
+      <button class="pricing-tab" data-tab="inne">Inne</button>
+    </div>
+
+    <div class="pricing-panel active" id="tab-brwi">
+      <div class="pricing-grid">
+        <div class="price-card fade-in">
+          <h3 class="price-card-name">Shadow Brows</h3>
+          <p class="price-card-desc">Efekt wypełnionych, cieniowanych brwi. Idealny dla osób z rzadkimi lub niesymetrycznymi brwiami.</p>
+          <div class="price-amount">800 <span>PLN</span></div>
+          <p class="price-note">+ poprawka po 4-6 tygodniach</p>
+          <ul class="price-includes">
+            <li>Konsultacja i projekt brwi</li>
+            <li>Wykonanie zabiegu</li>
+            <li>Pigmenty premium</li>
+            <li>Zestaw pielęgnacyjny</li>
+          </ul>
+        </div>
+        <div class="price-card fade-in fade-in-delay-1">
+          <h3 class="price-card-name">Ombre Brows</h3>
+          <p class="price-card-desc">Gradient od jaśniejszej nasady po ciemniejszy ogonek. Naturalny i elegancki efekt na co dzień.</p>
+          <div class="price-amount">850 <span>PLN</span></div>
+          <p class="price-note">+ poprawka po 4-6 tygodniach</p>
+          <ul class="price-includes">
+            <li>Projekt i pomiar brwi</li>
+            <li>Wykonanie zabiegu</li>
+            <li>Pigmenty premium</li>
+            <li>Opieka po zabiegu</li>
+          </ul>
+        </div>
+        <div class="price-card fade-in fade-in-delay-2">
+          <h3 class="price-card-name">Poprawka brwi</h3>
+          <p class="price-card-desc">Odświeżenie lub korekta istniejącego makijażu permanentnego brwi wykonanego w naszym studio.</p>
+          <div class="price-amount">400 <span>PLN</span></div>
+          <p class="price-note">do 12 miesięcy od zabiegu</p>
+          <ul class="price-includes">
+            <li>Ocena stanu pigmentu</li>
+            <li>Korekta kształtu</li>
+            <li>Uzupełnienie pigmentu</li>
+          </ul>
+        </div>
+        <div class="price-card fade-in fade-in-delay-3">
+          <h3 class="price-card-name">Korekta obcego PMU</h3>
+          <p class="price-card-desc">Poprawa makijażu permanentnego wykonanego w innym miejscu. Wycena indywidualna po konsultacji.</p>
+          <div class="price-amount">od 500 <span>PLN</span></div>
+          <p class="price-note">wycena po konsultacji</p>
+          <ul class="price-includes">
+            <li>Bezpłatna konsultacja</li>
+            <li>Plan korekcji</li>
+            <li>Indywidual wycena</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricing-panel" id="tab-usta">
+      <div class="pricing-grid">
+        <div class="price-card fade-in">
+          <h3 class="price-card-name">Aquarelle Lips</h3>
+          <p class="price-card-desc">Efekt naturalnych, lekko zarysowanych ust w technice akwarelowej. Delikatny i romantyczny look.</p>
+          <div class="price-amount">900 <span>PLN</span></div>
+          <p class="price-note">+ poprawka gratis po 4-6 tygodniach</p>
+          <ul class="price-includes"><li>Projekt kształtu ust</li><li>Dobór odcienia</li><li>Pigmenty premium</li><li>Zestaw pielęgnacyjny</li></ul>
+        </div>
+        <div class="price-card fade-in fade-in-delay-1">
+          <h3 class="price-card-name">Natural Lips</h3>
+          <p class="price-card-desc">Pełne wypełnienie ust naturalnym pigmentem. Usta wyglądają jak idealnie pomalowane o każdej porze dnia.</p>
+          <div class="price-amount">1000 <span>PLN</span></div>
+          <p class="price-note">+ poprawka gratis po 4-6 tygodniach</p>
+          <ul class="price-includes"><li>Projekt i pomiar ust</li><li>Pełne wypełnienie pigmentem</li><li>Pigmenty premium</li><li>Opieka po zabiegu</li></ul>
+        </div>
+        <div class="price-card fade-in fade-in-delay-2">
+          <h3 class="price-card-name">Kontur ust</h3>
+          <p class="price-card-desc">Precyzyjne zarysowanie konturu ust, które optycznie je powiększa i nadaje wyrazisty kształt.</p>
+          <div class="price-amount">750 <span>PLN</span></div>
+          <p class="price-note">+ poprawka po 4-6 tygodniach</p>
+          <ul class="price-includes"><li>Projekt konturu</li><li>Wykonanie zabiegu</li><li>Pigmenty premium</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricing-panel" id="tab-oczy">
+      <div class="pricing-grid">
+        <div class="price-card fade-in">
+          <h3 class="price-card-name">Kreseczka górna</h3>
+          <p class="price-card-desc">Delikatna lub wyrazista kreska wzdłuż górnej linii rzęs. Idealnie symetryczna i trwała.</p>
+          <div class="price-amount">700 <span>PLN</span></div>
+          <p class="price-note">+ poprawka po 4-6 tygodniach</p>
+          <ul class="price-includes"><li>Projekt kreski</li><li>Wykonanie zabiegu</li><li>Pigmenty premium</li></ul>
+        </div>
+        <div class="price-card fade-in fade-in-delay-1">
+          <h3 class="price-card-name">Kreseczka dolna</h3>
+          <p class="price-card-desc">Subtelne zakreślenie dolnej linii rzęs dla uzyskania głębokiego, wyrazistego spojrzenia.</p>
+          <div class="price-amount">600 <span>PLN</span></div>
+          <p class="price-note">+ poprawka po 4-6 tygodniach</p>
+          <ul class="price-includes"><li>Projekt kreski</li><li>Wykonanie zabiegu</li><li>Pigmenty premium</li></ul>
+        </div>
+        <div class="price-card fade-in fade-in-delay-2">
+          <h3 class="price-card-name">Kreska górna + dolna</h3>
+          <p class="price-card-desc">Kompletna oprawa oczu — kreska górna i dolna wykonane w jednej sesji w specjalnej cenie.</p>
+          <div class="price-amount">1100 <span>PLN</span></div>
+          <p class="price-note">oszczędzasz 200 PLN</p>
+          <ul class="price-includes"><li>Projekt obu kresek</li><li>Wykonanie zabiegu</li><li>Pigmenty premium</li><li>Poprawka gratis</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricing-panel" id="tab-inne">
+      <div class="pricing-grid">
+        <div class="price-card fade-in">
+          <h3 class="price-card-name">Usuwanie PMU</h3>
+          <p class="price-card-desc">Bezpieczne usuwanie makijażu permanentnego metodą solną lub wspomagan techniką laserową.</p>
+          <div class="price-amount">od 300 <span>PLN</span></div>
+          <p class="price-note">cena za 1 sesję</p>
+          <ul class="price-includes"><li>Konsultacja</li><li>Dobór metody</li><li>Opieka po zabiegu</li></ul>
+        </div>
+        <div class="price-card fade-in fade-in-delay-1">
+          <h3 class="price-card-name">Konsultacja</h3>
+          <p class="price-card-desc">Bezpłatna konsultacja przed zabiegiem — omówienie efektu, dobór koloru i przygotowanie do zabiegu.</p>
+          <div class="price-amount">Gratis</div>
+          <p class="price-note">w ramach zabiegu</p>
+          <ul class="price-includes"><li>Ocena skóry</li><li>Dobór techniki</li><li>Projekt zabiegu</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricing-cta fade-in">
+      <p style="font-size:13px; color:var(--warm-gray); margin-bottom:20px; font-weight:300;">Wszystkie ceny zawierają VAT. Płatność gotówką, kartą lub BLIK.</p>
+      <a href="https://booksy.com" class="btn btn-gold"><span>Zarezerwuj termin</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="trainings">
+  <div class="container">
+    <div class="trainings-header">
+      <span class="section-label">Akademia PMU</span>
+      <h2 class="section-title">Naucz się od <em>mistrzów</em></h2>
+      <p class="trainings-subtitle">Profesjonalne szkolenia PMU z certyfikatem, praktyką na modelkach i opieką po szkoleniu</p>
+    </div>
+    <div class="trainings-grid">
+      <div class="training-card fade-in">
+        <span class="training-badge">Podstawowy</span>
+        <h3 class="training-name">Shadow<br><em>Brows</em></h3>
+        <p class="training-desc">Kompleksowe szkolenie z techniki cieniowanych brwi — od teorii pigmentacji po samodzielną pracę na modelce.</p>
+        <div class="training-meta">
+          <div class="training-meta-item">
+            <span class="training-meta-label">Czas trwania</span>
+            <span class="training-meta-value">2 dni</span>
+          </div>
+          <div class="training-meta-item">
+            <span class="training-meta-label">Dla kogo</span>
+            <span class="training-meta-value">Początkujące</span>
+          </div>
+          <div class="training-meta-item">
+            <span class="training-meta-label">Certyfikat</span>
+            <span class="training-meta-value" style="color:var(--gold);">Tak ✦</span>
+          </div>
+        </div>
+        <div class="training-what">
+          <p class="training-what-title">Czego się nauczysz</p>
+          <ul>
+            <li>Teoria kolorów i dobór pigmentów</li>
+            <li>Budowa i obsługa urządzenia PMU</li>
+            <li>Mapping i projekt brwi</li>
+            <li>Praca na modelce</li>
+            <li>Gojenie i opieka po zabiegu</li>
+          </ul>
+        </div>
+        <div class="training-price">3 500 <small>PLN</small></div>
+        <a href="mailto:studio@mooistudio.pl" class="btn-training">Zapytaj o termin</a>
+      </div>
+
+      <div class="training-card fade-in fade-in-delay-1">
+        <span class="training-badge">Popularny</span>
+        <h3 class="training-name">Natural<br><em>Lips</em></h3>
+        <p class="training-desc">Mistrzowska technika permanentnego makijażu ust — od naturalnego konturu po pełne wypełnienie w różnych stylach.</p>
+        <div class="training-meta">
+          <div class="training-meta-item">
+            <span class="training-meta-label">Czas trwania</span>
+            <span class="training-meta-value">2 dni</span>
+          </div>
+          <div class="training-meta-item">
+            <span class="training-meta-label">Dla kogo</span>
+            <span class="training-meta-value">Po kursie brwi</span>
+          </div>
+          <div class="training-meta-item">
+            <span class="training-meta-label">Certyfikat</span>
+            <span class="training-meta-value" style="color:var(--gold);">Tak ✦</span>
+          </div>
+        </div>
+        <div class="training-what">
+          <p class="training-what-title">Czego się nauczysz</p>
+          <ul>
+            <li>Anatomia ust i projekt kształtu</li>
+            <li>Techniki aquarelle i natural fill</li>
+            <li>Dobór koloru do karnacji</li>
+            <li>Praca na modelce</li>
+            <li>Gojenie i pielęgnacja po zabiegu</li>
+          </ul>
+        </div>
+        <div class="training-price">3 800 <small>PLN</small></div>
+        <a href="mailto:studio@mooistudio.pl" class="btn-training">Zapytaj o termin</a>
+      </div>
+
+      <div class="training-card fade-in fade-in-delay-2">
+        <span class="training-badge">Zaawansowany</span>
+        <h3 class="training-name">Kreski<br><em>PMU</em></h3>
+        <p class="training-desc">Precyzyjna technika kresek permanentnych wzdłuż linii rzęs — górna, dolna i kombinowana. Dla wymagających.</p>
+        <div class="training-meta">
+          <div class="training-meta-item">
+            <span class="training-meta-label">Czas trwania</span>
+            <span class="training-meta-value">1–2 dni</span>
+          </div>
+          <div class="training-meta-item">
+            <span class="training-meta-label">Dla kogo</span>
+            <span class="training-meta-value">Z doświadczeniem</span>
+          </div>
+          <div class="training-meta-item">
+            <span class="training-meta-label">Certyfikat</span>
+            <span class="training-meta-value" style="color:var(--gold);">Tak ✦</span>
+          </div>
+        </div>
+        <div class="training-what">
+          <p class="training-what-title">Czego się nauczysz</p>
+          <ul>
+            <li>Anatomia oka i bezpieczna praca</li>
+            <li>Kreska cienka, gruba i shaded</li>
+            <li>Symetria i precyzja linii</li>
+            <li>Praca na modelce</li>
+            <li>Korekty i gojenie</li>
+          </ul>
+        </div>
+        <div class="training-price">3 200 <small>PLN</small></div>
+        <a href="mailto:studio@mooistudio.pl" class="btn-training">Zapytaj o termin</a>
+      </div>
+
+      <div class="training-card fade-in">
+        <span class="training-badge">Indywidualny</span>
+        <h3 class="training-name">Szkolenie<br><em>1:1</em></h3>
+        <p class="training-desc">Pełna uwaga instruktorki skupiona wyłącznie na Tobie. Tempo, zakres i techniki dobrane do Twoich potrzeb.</p>
+        <div class="training-meta">
+          <div class="training-meta-item">
+            <span class="training-meta-label">Czas trwania</span>
+            <span class="training-meta-value">Elastyczny</span>
+          </div>
+          <div class="training-meta-item">
+            <span class="training-meta-label">Dla kogo</span>
+            <span class="training-meta-value">Każdy poziom</span>
+          </div>
+          <div class="training-meta-item">
+            <span class="training-meta-label">Certyfikat</span>
+            <span class="training-meta-value" style="color:var(--gold);">Tak ✦</span>
+          </div>
+        </div>
+        <div class="training-what">
+          <p class="training-what-title">Co otrzymujesz</p>
+          <ul>
+            <li>Program szyty na miarę</li>
+            <li>Pełne wsparcie instruktorki</li>
+            <li>Praca na modelce wliczona</li>
+            <li>Opieka po szkoleniu</li>
+            <li>Dostęp do materiałów</li>
+          </ul>
+        </div>
+        <div class="training-price">od 2 500 <small>PLN / dzień</small></div>
+        <a href="mailto:studio@mooistudio.pl" class="btn-training">Zapytaj o termin</a>
+      </div>
+
+      <div class="training-card fade-in fade-in-delay-1">
+        <span class="training-badge">Online</span>
+        <h3 class="training-name">Webinar<br><em>PMU</em></h3>
+        <p class="training-desc">Intensywny webinar online — wiedza skondensowana, pytania na żywo i nagranie do obejrzenia w dowolnym czasie.</p>
+        <div class="training-meta">
+          <div class="training-meta-item">
+            <span class="training-meta-label">Czas trwania</span>
+            <span class="training-meta-value">2–3 godziny</span>
+          </div>
+          <div class="training-meta-item">
+            <span class="training-meta-label">Dla kogo</span>
+            <span class="training-meta-value">Wszyscy</span>
+          </div>
+          <div class="training-meta-item">
+            <span class="training-meta-label">Nagranie</span>
+            <span class="training-meta-value" style="color:var(--gold);">Tak ✦</span>
+          </div>
+        </div>
+        <div class="training-what">
+          <p class="training-what-title">Co obejmuje</p>
+          <ul>
+            <li>Teoria i praktyczne wskazówki</li>
+            <li>Sesja Q&amp;A na żywo</li>
+            <li>Materiały do pobrania</li>
+            <li>Nagranie do wielokrotnego oglądania</li>
+          </ul>
+        </div>
+        <div class="training-price">390 <small>PLN</small></div>
+        <a href="mailto:studio@mooistudio.pl" class="btn-training">Zapisz się</a>
+      </div>
+
+      <div class="training-card fade-in fade-in-delay-2" style="background: rgba(201,168,106,0.06); border-color: rgba(201,168,106,0.2);">
+        <span class="training-badge">Master Class</span>
+        <h3 class="training-name">Kurs<br><em>kompleksowy</em></h3>
+        <p class="training-desc">Pełny program — brwi, usta i kreski w jednym pakiecie. Zostań kompletną artystką PMU z wieloma certyfikatami.</p>
+        <div class="training-meta">
+          <div class="training-meta-item">
+            <span class="training-meta-label">Czas trwania</span>
+            <span class="training-meta-value">5–6 dni</span>
+          </div>
+          <div class="training-meta-item">
+            <span class="training-meta-label">Dla kogo</span>
+            <span class="training-meta-value">Początkujące</span>
+          </div>
+          <div class="training-meta-item">
+            <span class="training-meta-label">Certyfikat</span>
+            <span class="training-meta-value" style="color:var(--gold);">3 certyfikaty ✦</span>
+          </div>
+        </div>
+        <div class="training-what">
+          <p class="training-what-title">Co otrzymujesz</p>
+          <ul>
+            <li>Brwi + usta + kreski</li>
+            <li>Materiały i pigmenty</li>
+            <li>Praca na 3 modelkach</li>
+            <li>Opieka po szkoleniu 3 miesiące</li>
+            <li>Social media mentoring</li>
+          </ul>
+        </div>
+        <div class="training-price">9 500 <small>PLN</small></div>
+        <a href="mailto:studio@mooistudio.pl" class="btn-training" style="background: rgba(201,168,106,0.12); border-color: var(--gold);">Zapytaj o termin</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <div class="why-header">
+      <span class="section-label fade-in">Dlaczego my</span>
+      <h2 class="section-title fade-in fade-in-delay-1">Co wyróżnia <em>nasze studio</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-icon">
+          <span class="why-num">01</span>
+          <svg viewBox="0 0 60 60"><circle cx="30" cy="22" r="10"/><path d="M10 55 C10 40 20 32 30 32 C40 32 50 40 50 55"/></svg>
+        </div>
+        <h3 class="why-name">Indywidualne podejście</h3>
+        <p class="why-desc">Każda twarz jest niepowtarzalna. Dopasowujemy technikę, kolor i kształt do Twojej urody i stylu życia.</p>
+      </div>
+      <div class="why-card fade-in fade-in-delay-1">
+        <div class="why-icon">
+          <span class="why-num">02</span>
+          <svg viewBox="0 0 60 60"><path d="M30 5 L35 20 L52 20 L38 30 L43 47 L30 37 L17 47 L22 30 L8 20 L25 20 Z"/></svg>
+        </div>
+        <h3 class="why-name">Lata doświadczenia</h3>
+        <p class="why-desc">Ponad 8 lat praktyki, setki wykonanych zabiegów i nieustanne doskonalenie warsztatu u światowych mistrzów PMU.</p>
+      </div>
+      <div class="why-card fade-in fade-in-delay-2">
+        <div class="why-icon">
+          <span class="why-num">03</span>
+          <svg viewBox="0 0 60 60"><rect x="10" y="15" width="40" height="30" rx="3"/><path d="M20 35 L26 41 L40 27"/></svg>
+        </div>
+        <h3 class="why-name">Certyfikat i kwalifikacje</h3>
+        <p class="why-desc">Wszystkie zabiegi wykonywane są przez certyfikowanego specjalistę z udokumentowanym wykształceniem PMU.</p>
+      </div>
+      <div class="why-card fade-in fade-in-delay-1">
+        <div class="why-icon">
+          <span class="why-num">04</span>
+          <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="22"/><path d="M20 30 A10 10 0 0 1 40 30" fill="none"/><circle cx="23" cy="26" r="3" fill="currentColor" stroke="none"/><circle cx="37" cy="26" r="3" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3 class="why-name">Praca na modelkach</h3>
+        <p class="why-desc">Szkolenia obejmują pracę na prawdziwych modelkach — uczysz się realnych sytuacji pod nadzorem instruktorki.</p>
+      </div>
+      <div class="why-card fade-in fade-in-delay-2">
+        <div class="why-icon">
+          <span class="why-num">05</span>
+          <svg viewBox="0 0 60 60"><path d="M30 8 C18 8 8 18 8 30 C8 42 18 52 30 52 C42 52 52 42 52 30"/><path d="M44 8 L44 20 L56 20"/><path d="M44 8 L30 22"/></svg>
+        </div>
+        <h3 class="why-name">Opieka po szkoleniu</h3>
+        <p class="why-desc">Nie zostawiamy Cię samej po szkoleniu. Oferujemy mentoring, pomoc w pierwszych realizacjach i wsparcie online.</p>
+      </div>
+      <div class="why-card fade-in fade-in-delay-3">
+        <div class="why-icon">
+          <span class="why-num">06</span>
+          <svg viewBox="0 0 60 60"><rect x="8" y="14" width="44" height="34" rx="4"/><circle cx="20" cy="28" r="5"/><path d="M8 42 L22 30 L32 38 L42 24 L52 32"/></svg>
+        </div>
+        <h3 class="why-name">Social media support</h3>
+        <p class="why-desc">Pomagamy budować profil artystki PMU na Instagramie — zdjęcia, opisy i strategia obecności w sieci.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-header">
+      <div>
+        <span class="section-label fade-in">Portfolio</span>
+        <h2 class="section-title fade-in fade-in-delay-1">Nasze <em>realizacje</em></h2>
+      </div>
+      <a href="https://instagram.com" class="btn btn-outline fade-in">Zobacz Instagram →</a>
+    </div>
+    <div class="masonry-grid fade-in">
+      <div class="masonry-item"><div class="gallery-img gi-1" style="background: linear-gradient(160deg, #e2d4c4, #a8843f);"></div></div>
+      <div class="masonry-item"><div class="gallery-img gi-2" style="background: linear-gradient(160deg, #c9a86a, #e2d4c4);"></div></div>
+      <div class="masonry-item"><div class="gallery-img gi-3" style="background: linear-gradient(160deg, #f3ebe4, #ede5d8);"></div></div>
+      <div class="masonry-item"><div class="gallery-img gi-4" style="background: linear-gradient(160deg, #faf8f4, #c9a86a);"></div></div>
+      <div class="masonry-item"><div class="gallery-img gi-5" style="background: linear-gradient(160deg, #a8843f, #2a2420);"></div></div>
+      <div class="masonry-item"><div class="gallery-img gi-6" style="background: linear-gradient(160deg, #e2d4c4, #f3ebe4);"></div></div>
+      <div class="masonry-item"><div class="gallery-img gi-7" style="background: linear-gradient(160deg, #1c1c1c, #c9a86a);"></div></div>
+      <div class="masonry-item"><div class="gallery-img gi-2" style="background: linear-gradient(160deg, #8a7d70, #e2d4c4);"></div></div>
+      <div class="masonry-item"><div class="gallery-img gi-3" style="background: linear-gradient(160deg, #c9a86a, #a8843f);"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="container">
+    <div class="reviews-header">
+      <span class="section-label fade-in">Opinie</span>
+      <h2 class="section-title fade-in fade-in-delay-1">Mówią o <em>nas</em></h2>
+      <p style="font-size:13px; color:var(--warm-gray); margin-top:16px; font-weight:300;" class="fade-in fade-in-delay-2">Ocena 5.0 ★ na podstawie opinii Google</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-in">
+        <span class="review-google">Google ★</span>
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Zdecydowałam się na Shadow Brows i to była najlepsza decyzja w życiu. Ewa jest niezwykle profesjonalna, dokładna i — co ważne — naprawdę słucha. Efekt przerósł moje oczekiwania. Brwi wyglądają naturalnie, ale wyraziście. Wróciłam już po usta!</p>
+        <div class="review-author">
+          <div class="review-avatar">MK</div>
+          <div>
+            <p class="review-name">Magdalena K.</p>
+            <p class="review-date">Google · 3 tygodnie temu</p>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in fade-in-delay-1">
+        <span class="review-google">Google ★</span>
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Ukończyłam szkolenie Shadow Brows i nie wyobrażam sobie lepszej instruktorki. Ewa przekazuje wiedzę z pasją, jest cierpliwa i naprawdę zależy jej na tym, żebyś wyszła jako kompletna artystka. Materiały, opieka po szkoleniu i feedback — na najwyższym poziomie.</p>
+        <div class="review-author">
+          <div class="review-avatar">AW</div>
+          <div>
+            <p class="review-name">Anna W.</p>
+            <p class="review-date">Google · 1 miesiąc temu</p>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in fade-in-delay-2">
+        <span class="review-google">Google ★</span>
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Miałam brwi robione w innym studio i efekt był słaby. W MOOI Studio Ewa zrobiła korektę i jestem w szoku, jak pięknie można poprawić poprzednią pracę. Studio jest eleganckie, wszystko sterylne, a sama Ewa to prawdziwa mistrzyni swojego fachu.</p>
+        <div class="review-author">
+          <div class="review-avatar">KP</div>
+          <div>
+            <p class="review-name">Karolina P.</p>
+            <p class="review-date">Google · 2 miesiące temu</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="faq-grid">
+      <div class="faq-header">
+        <span class="section-label fade-in">FAQ</span>
+        <h2 class="section-title fade-in fade-in-delay-1">Najczęstsze<br><em>pytania</em></h2>
+        <p class="fade-in fade-in-delay-2" style="margin-top:24px;">Nie znalazłaś odpowiedzi? Napisz do nas lub zadzwoń — chętnie odpowiemy na każde pytanie.</p>
+        <div style="margin-top:32px;" class="fade-in fade-in-delay-3">
+          <a href="tel:+48508093780" class="btn btn-gold"><span>Zadzwoń do nas</span></a>
+        </div>
+      </div>
+      <div class="faq-list fade-in fade-in-delay-1">
+        <div class="faq-item">
+          <div class="faq-question">Jak długo trwa makijaż permanentny?<span class="faq-icon"></span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Makijaż permanentny utrzymuje się od 1 do 3 lat, w zależności od techniki, rodzaju skóry i pielęgnacji. Zalecamy poprawkę po 4–6 tygodniach od zabiegu oraz odświeżenie co 12–18 miesięcy, aby efekt pozostał świeży i wyrazisty.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Czy zabieg boli?<span class="faq-icon"></span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Stosujemy profesjonalne kremy znieczulające, dzięki którym zabieg jest komfortowy. Większość klientek odczuwa jedynie delikatne mrowienie. Ból jest subiektywny i zależy od indywidualnej wrażliwości — nasze doświadczenie pokazuje, że 95% klientek jest pozytywnie zaskoczonych.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Jak przebiega gojenie?<span class="faq-icon"></span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">W pierwszych 7–10 dniach skóra się goi — może pojawić się delikatne złuszczanie i chwilowe rozjaśnienie koloru. Pełny efekt widoczny jest po 4–6 tygodniach. Dostarczamy szczegółowe instrukcje pielęgnacyjne i zestaw produktów po zabiegu.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Czy potrzebuję konsultacji przed zabiegiem?<span class="faq-icon"></span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Konsultacja jest bezpłatna i wliczona w cenę zabiegu. Możemy ją przeprowadzić osobiście lub online. Omawiamy oczekiwania, dobieramy kolor i technikę, sprawdzamy ewentualne przeciwwskazania. To klucz do osiągnięcia wymarzonego efektu.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Jakie są przeciwwskazania do zabiegu?<span class="faq-icon"></span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Przeciwwskazaniami są m.in. ciąża i karmienie piersią, cukrzyca insulinozależna, leki rozrzedzające krew, choroby skóry w okolicy zabiegu oraz świeża opalenizna. Pełna lista zostaje omówiona podczas konsultacji.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Dla kogo przeznaczone są szkolenia?<span class="faq-icon"></span></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Szkolenia są otwarte dla wszystkich — zarówno dla osób zaczynających przygodę z PMU, jak i doświadczonych artystek chcących poszerzyć umiejętności. Dopasowujemy program do Twojego poziomu, dzięki czemu każda uczestniczka wychodzi z nowymi, praktycznymi kompetencjami.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta-final">
+  <div class="container" style="position:relative; z-index:1;">
+    <span class="cta-label fade-in">Zacznij swoją drogę</span>
+    <h2 class="cta-title fade-in fade-in-delay-1">Gotowa, by poczuć się<br><em>wyjątkowo?</em></h2>
+    <p class="cta-sub fade-in fade-in-delay-2">Umów konsultację i pozwól nam stworzyć makijaż permanentny, który podkreśli Twoje naturalne piękno.</p>
+    <div class="cta-buttons fade-in fade-in-delay-3">
+      <a href="https://booksy.com" class="btn btn-gold"><span>Umów konsultację</span></a>
+      <a href="mailto:studio@mooistudio.pl" class="btn btn-outline-dark">Napisz do nas</a>
+    </div>
+    <p style="font-size:11px; color:var(--warm-gray); margin-top:40px; letter-spacing:2px; text-transform:uppercase;" class="fade-in fade-in-delay-4">Wrocław · ul. Brylantowa 19/2 · +48 508 093 780</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Mooi Studio</div>
+        <p class="footer-about">Prestiżowe studio makijażu permanentnego we Wrocławiu. Twoje piękno jest naszą pasją — każdy zabieg wykonujemy z najwyższą precyzją i troską.</p>
+      </div>
+      <div>
+        <p class="footer-title">Oferta</p>
+        <div class="footer-links">
+          <a href="#services">Brwi permanentne</a>
+          <a href="#services">Usta permanentne</a>
+          <a href="#services">Kreski permanentne</a>
+          <a href="#services">Korekty PMU</a>
+          <a href="#services">Usuwanie PMU</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-title">Szkolenia</p>
+        <div class="footer-links">
+          <a href="#trainings">Shadow Brows</a>
+          <a href="#trainings">Natural Lips</a>
+          <a href="#trainings">Kresk PMU</a>
+          <a href="#trainings">Szkolenie 1:1</a>
+          <a href="#trainings">Webinary</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-title">Kontakt</p>
+        <div class="footer-contact-item"><a href="tel:+48508093780">+48 508 093 780</a></div>
+        <div class="footer-contact-item"><a href="mailto:studio@mooistudio.pl">studio@mooistudio.pl</a></div>
+        <div class="footer-contact-item">ul. Brylantowa 19/2<br>52-214 Wrocław</div>
+        <div style="margin-top:20px;">
+          <p class="footer-title">Rezerwacje</p>
+          <a href="https://booksy.com" style="font-size:12px; color:var(--gold); font-weight:400;">Booksy →</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Mooi Studio · Wszelkie prawa zastrzeżone</span>
+      <div class="footer-social">
+        <a href="https://instagram.com">Instagram</a>
+        <a href="https://facebook.com">Facebook</a>
+        <a href="https://booksy.com">Booksy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-sticky" id="mobileSticky">
+  <a href="tel:+48508093780" class="sticky-btn sticky-phone">📞 Zadzwoń</a>
+  <a href="https://booksy.com" class="sticky-btn sticky-booksy">📅 Booksy</a>
+  <a href="https://instagram.com" class="sticky-btn sticky-ig">📸 IG</a>
+</div>
+
+<script>
+const navbar = document.getElementById('navbar');
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+
+document.querySelectorAll('.menu-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+const tabs = document.querySelectorAll('.pricing-tab');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.pricing-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+  });
+});
+
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-answer').style.maxHeight = '0';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  });
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in, .stat-item').forEach(el => observer.observe(el));
+
+const heroParallax = () => {
+  const scrolled = window.scrollY;
+  const heroBg = document.querySelector('.hero-bg');
+  if (heroBg && scrolled < window.innerHeight) {
+    heroBg.style.transform = `translateY(${scrolled * 0.4}px)`;
+  }
+};
+
+window.addEventListener('scroll', heroParallax, { passive: true });
+</script>
+</body>
+</html>
